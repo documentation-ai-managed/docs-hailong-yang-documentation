@@ -1,0 +1,114 @@
+---
+title: Quickstart Guide
+description: Step-by-step instructions to set up your first documentation project and start creating content right away.
+---
+
+## Get Started in Minutes
+
+Follow these steps to create your hailong yang documentation space, add your first page, and preview your content. You complete setup in under 5 minutes.
+
+<Callout kind="tip">
+  Use your GitHub account for seamless integration if you plan to import repositories later.
+</Callout>
+
+## Step-by-Step Setup
+
+<Steps>
+  <Step title="Create Account and Log In" icon="user-plus">
+
+    Visit the hailong yang dashboard and sign up with your email or connect via GitHub.
+
+    <Tabs>
+      <Tab title="Email Signup" icon="mail">
+        Enter your email, create a password, and verify your inbox.
+      </Tab>
+      <Tab title="GitHub OAuth" icon="github">
+        Click "Sign in with GitHub" and authorize the app.
+      </Tab>
+    </Tabs>
+
+  </Step>
+
+  <Step title="Create New Documentation Space" icon="folder-plus">
+
+    Click the "New Space" button in the dashboard.
+
+    Fill in the details:
+
+    | Field       | Value Example             |
+    |-------------|---------------------------|
+    | Name        | My Project Docs           |
+    | Description | Documentation for my app  |
+    | Brand Color | `#3B82F6`                 |
+
+    Select "Public" or "Private" visibility and create the space.
+
+  </Step>
+
+  <Step title="Add Your First Page" icon="file-plus">
+
+    In your new space, click "New Page" and select `index.mdx`.
+
+    Add basic frontmatter and content:
+
+    <CodeGroup tabs="Frontmatter,Content">
+      ```yaml
+      ---
+      title: Welcome
+      description: My first documentation page
+      ---
+      ```
+
+      ```markdown
+      ## Hello World
+
+      This is your first page in hailong yang Documentation.
+
+      <Callout kind="success">
+        Success! Your docs are live.
+      </Callout>
+      ```
+    </CodeGroup>
+
+  </Step>
+
+  <Step title="Preview and Navigate" icon="eye">
+
+    Click "Preview" to see your live page. Use the sidebar for navigation.
+
+    Edit in real-time and publish changes with one click.
+
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore these resources to build out your documentation.
+
+<Columns cols={3}>
+  <Card title="Customize Themes" icon="palette" href="/docs/themes">
+    Adjust colors, fonts, and layouts to match your brand.
+  </Card>
+
+  <Card title="Add API Docs" icon="code" href="/docs/api">
+    Document endpoints with interactive examples.
+  </Card>
+
+  <Card title="Version Control" icon="git-branch" href="/docs/git">
+    Connect GitHub for versioned docs.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+  **Login fails?**
+  - Clear browser cache and try incognito mode.
+  - Check email for verification link.
+
+  **Page not previewing?**
+  - Ensure YAML frontmatter has no extra spaces.
+  - Validate MDX syntax with `npm run lint` if using CLI.
+
+</Expandable>
+
+Your hailong yang documentation space is now ready. Start adding more pages and components to create professional docs.

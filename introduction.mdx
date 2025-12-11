@@ -1,0 +1,130 @@
+---
+title: Welcome to Hailong Yang Documentation
+description: An overview of the Hailong Yang Documentation platform, its purpose, and how it helps users organize and manage project documentation.
+---
+
+## Overview
+
+Hailong Yang Documentation provides a centralized space to organize, manage, and publish your project documentation. You create structured pages, embed code examples, and collaborate seamlessly. The platform supports MDX for rich, interactive content with components like tabs, steps, and cards.
+
+<Callout kind="success">
+  Start by creating your first page to experience the full power of Hailong Yang Documentation.
+</Callout>
+
+## Key Benefits
+
+Discover how Hailong Yang Documentation streamlines your workflow.
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="folder" href="/docs/organization">
+    Group all project docs in one intuitive space with search and navigation.
+  </Card>
+  <Card title="Rich MDX Components" icon="components" href="/docs/components">
+    Build engaging pages using pre-built components for steps, tabs, and more.
+  </Card>
+  <Card title="Collaboration Ready" icon="users" href="/docs/collaboration">
+    Share, review, and version control docs with your team effortlessly.
+  </Card>
+</Columns>
+
+## Getting Oriented with the Interface
+
+Follow these steps to navigate and set up your documentation space.
+
+<Steps>
+  <Step title="Create a New Page" icon="plus">
+    Click the `New Page` button in the sidebar. Choose a title and file name like `introduction.mdx`.
+  </Step>
+  <Step title="Edit Content" icon="edit-3">
+    Use the visual editor or switch to Markdown mode. Add headings, code blocks, and components.
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Preview changes live, then publish. Your page appears in the navigation instantly.
+  </Step>
+</Steps>
+
+## Brand Guidelines and Customization
+
+Align your documentation with Hailong Yang's brand using color `#3B82F6` and consistent styling.
+
+### Core Brand Elements
+
+| Element       | Value          | Usage                          |
+|---------------|----------------|--------------------------------|
+| Primary Color | `#3B82F6`     | Buttons, links, accents        |
+| Typography    | Inter          | Headings and body text         |
+| Logo          | hailong-yang   | Header and footers             |
+
+Customize your theme with this configuration.
+
+<Tabs>
+  <Tab title="Global Config" icon="settings">
+    ```javascript
+    // config/theme.js
+    export default {
+      colors: {
+        primary: '#3B82F6',
+        background: '#FFFFFF'
+      },
+      fonts: {
+        body: 'Inter, sans-serif'
+      }
+    };
+    ```
+  </Tab>
+  <Tab title="CSS Variables" icon="code">
+    ```css
+    /* styles/globals.css */
+    :root {
+      --primary-color: #3B82F6;
+      --text-primary: #111827;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Integrate custom components by extending the MDX provider.
+
+  <CodeGroup tabs="Next.js,Vite">
+    ```jsx
+    // Next.js: pages/_app.js
+    import { MDXProvider } from '@mdx-js/react';
+    import { Callout, Steps } from './components';
+
+    const components = { Callout, Steps };
+
+    export default function App({ Component, pageProps }) {
+      return (
+        <MDXProvider components={components}>
+          <Component {...pageProps} />
+        </MDXProvider>
+      );
+    }
+    ```
+    ```jsx
+    // Vite: main.jsx
+    import { createRoot } from 'react-dom/client';
+    import { MDXProvider } from '@mdx-js/react';
+    import App from './App.jsx';
+
+    const components = {
+      h2: (props) => <h2 style={{ color: '#3B82F6' }} {...props} />
+    };
+
+    createRoot(document.getElementById('root')).render(
+      <MDXProvider components={components}>
+        <App />
+      </MDXProvider>
+    );
+    ```
+  </CodeGroup>
+</Expandable>
+
+<Callout kind="tip">
+  Apply the primary color `{`#3B82F6`}` consistently for a professional look. Test previews across devices.
+</Callout>

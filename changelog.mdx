@@ -1,0 +1,119 @@
+---
+title: Changelog
+description: A record of updates, new features, and improvements to the Hailong Yang Documentation platform.
+---
+
+## Overview
+
+Welcome to the changelog for Hailong Yang Documentation. You track all releases here, including new features, bug fixes, and improvements. Stay updated to leverage the latest enhancements in your documentation workflows.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to receive changelog updates automatically.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for multi-user editing sessions.
+- Introduced custom brand color support, defaulting to `#3B82F6`.
+
+## Improvements
+
+- Enhanced search performance by `>30%` for large documentation sites.
+- Optimized MDX rendering for faster page loads.
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks in components.
+- Resolved issues with special character escaping in prose.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Tabs and Steps components for better tutorial documentation.
+- Added ParamField and ResponseField for API reference pages.
+
+## Bug Fixes
+
+- Corrected JSX attribute parsing for arrays like `tags={["feature"]}`.
+- Fixed Mermaid diagram rendering as code blocks, not components.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core MDX documentation engine with 15+ components.
+- YAML frontmatter validation and H2-first heading enforcement.
+- Built-in escaping for `{`, `}`, `<`, `>` in prose.
+
+## Breaking Changes
+
+- Removed H1 support; use frontmatter titles exclusively.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade your Hailong Yang Documentation instance.
+
+<Steps>
+  <Step title="Backup" icon="database">
+    Create a full backup of your docs directory.
+  </Step>
+  <Step title="Update Package" icon="package">
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+npm install hailong-yang-docs@latest
+```
+      ```bash
+yarn add hailong-yang-docs@latest
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Review `docs.config.js` for new options like `brandColor: "#3B82F6"`.
+  </Step>
+  <Step title="Test Build" icon="check-circle">
+    Run `npm run build` and verify no parsing errors.
+  </Step>
+</Steps>
+
+## Feature Highlights
+
+<Columns cols={3}>
+  <Card title="Collaboration" icon="users" href="/docs/collaboration">
+    Edit docs with your team in real-time.
+  </Card>
+  <Card title="API Components" icon="code" href="/docs/api-reference">
+    Document endpoints with Request and Response blocks.
+  </Card>
+  <Card title="Visual Layouts" icon="layout" href="/docs/components">
+    Use Columns, Cards, and Tabs for engaging pages.
+  </Card>
+</Columns>
+
+## Upcoming Changes
+
+<Tabs>
+  <Tab title="v1.3.0" icon="zap">
+    <Expandable title="Planned Features" default-open="true">
+      - Video and Iframe embeds for tutorials.
+      - Advanced Mermaid sequence diagrams.
+    </Expandable>
+  </Tab>
+  <Tab title="Platform Support" icon="monitor">
+    Expanded Tabs for Windows, macOS, and Linux upgrade scripts.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Contribute changelog entries via pull requests on GitHub.
+</Callout>

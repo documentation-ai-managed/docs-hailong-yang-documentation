@@ -1,0 +1,117 @@
+---
+title: Core Concepts
+description: Fundamental ideas behind the documentation platform, including project structure, content organization, and management features.
+---
+
+## Overview
+
+Understand the core concepts of hailong yang Documentation to organize your content effectively. You manage documentation through spaces and projects, build hierarchical page structures, integrate version control, and enable team collaboration. These foundations help you create scalable, maintainable docs.
+
+<Columns cols={3}>
+  <Card title="Spaces & Projects" icon="package" href="#">
+    Group related documentation into dedicated spaces.
+  </Card>
+  <Card title="Page Hierarchy" icon="layout" href="#">
+    Organize pages with nested navigation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Track changes with Git integration.
+  </Card>
+</Columns>
+
+## Documentation Spaces and Projects
+
+Create documentation spaces to separate concerns, such as product docs, API references, or internal guides. Within each space, define projects to manage specific versions or modules.
+
+<Callout kind="tip">
+  Start with one space per major product. Use projects for releases like `v1.0` or `beta`.
+</Callout>
+
+| Feature       | Spaces                          | Projects                       |
+|---------------|---------------------------------|--------------------------------|
+| Purpose       | High-level organization         | Version or module isolation    |
+| Max Pages     | Unlimited                       | Configurable limits            |
+| Sharing       | Team-wide access control        | Inherited from space           |
+| Examples      | "API Docs", "User Guides"       | "v2.1-stable", "next"          |
+
+## Page Hierarchy and Navigation
+
+Build intuitive navigation with nested pages. The root page links to child pages, forming a tree structure. Use frontmatter for metadata and sidebar configuration.
+
+```mermaid
+graph TD
+    A[Root Page] --> B[Getting Started]
+    A --> C[Concepts]
+    C --> D[Core Concepts]
+    C --> E[Advanced]
+    A --> F[API Reference]
+```
+
+<Expandable title="Configure Sidebar" default-open="false">
+
+Add this to your MDX frontmatter:
+
+````mdx
+---
+sidebar:
+  - label: Concepts
+    href: /concepts
+  - label: API
+    href: /api
+---
+````
+
+</Expandable>
+
+## Version Control Basics
+
+Integrate Git for tracking changes. Connect your repository to a project, and pull updates automatically.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Link your repo via OAuth. Push branches to trigger previews.
+  </Tab>
+  <Tab title="GitLab" icon="git-branch">
+    Use webhooks for CI/CD integration.
+  </Tab>
+  <Tab title="Self-Hosted" icon="server">
+    Configure SSH keys for private repos.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Clone,Branch,Push">
+```bash
+git clone https://github.com/your-org/docs.git
+cd docs
+```
+```bash
+git checkout -b feature/new-guide
+git add .
+git commit -m "Add collaboration workflow"
+```
+```bash
+git push origin feature/new-guide
+```
+</CodeGroup>
+
+## Collaboration Workflows
+
+Follow these steps to collaborate efficiently.
+
+<Steps>
+  <Step title="Create Pull Request" icon="git-pull-request">
+    Branch from `main`, make changes, and open a PR.
+  </Step>
+  <Step title="Review Changes" icon="eye">
+    Assign reviewers and request feedback.
+  </Step>
+  <Step title="Merge and Deploy" icon="git-merge">
+    Merge after approval. Auto-deploy to preview.
+  </Step>
+</Steps>
+
+<Callout kind="info">
+  Enable draft mode for unfinished pages to avoid breaking live docs.
+</Callout>
+
+Master these concepts to streamline your documentation process. Explore advanced features like custom themes next.

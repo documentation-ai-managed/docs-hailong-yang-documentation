@@ -1,0 +1,132 @@
+---
+title: Configuration and Customization
+description: How to tailor your documentation space to fit your needs, including themes, settings, and advanced options.
+---
+
+## Overview
+
+Customize your hailong yang Documentation space to match your brand and workflow. Adjust themes, manage user access, export content, and integrate with tools like GitHub or Slack. Start with basic settings in the dashboard, then explore advanced options.
+
+<Columns cols={3}>
+  <Card title="Theme Setup" icon="palette" href="#theme-setup">
+    Apply custom colors and logos.
+  </Card>
+  <Card title="Permissions" icon="users" href="#permissions">
+    Control who edits and views docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect to external services.
+  </Card>
+</Columns>
+
+## Theme and Branding Setup
+
+Set your brand color and logo to personalize the documentation interface. Use the dashboard to update these settings instantly.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to **Settings > Branding** in the sidebar.
+  </Step>
+  <Step title="Update Colors" icon="palette">
+    Enter your hex code, such as `#3B82F6` for hailong yang's blue.
+  </Step>
+  <Step title="Upload Logo" icon="upload">
+    Drag and drop your SVG or PNG logo (max 500x100px).
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview changes and click **Save**.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "brandColor": "#3B82F6",
+    "logoUrl": "https://your-domain.com/logo.svg"
+  }
+}
+```
+```yaml
+theme:
+  brandColor: "#3B82F6"
+  logoUrl: "https://your-domain.com/logo.svg"
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Changes apply site-wide. Test in incognito mode to verify caching.
+</Callout>
+
+## User Permissions and Roles
+
+Define roles to secure your documentation. Assign view, edit, or admin access per page or globally.
+
+| Role     | View | Edit | Admin | Description                  |
+|----------|------|------|-------|------------------------------|
+| Viewer   | ✅   | ❌   | ❌    | Read-only access             |
+| Editor   | ✅   | ✅   | ❌    | Edit content, no settings    |
+| Admin    | ✅   | ✅   | ✅    | Full control, user management|
+
+<Tabs>
+  <Tab title="Global Permissions" icon="globe">
+    Set defaults in **Settings > Users > Roles**.
+  </Tab>
+  <Tab title="Page-Level" icon="file-text">
+    Override per page via the page menu > **Permissions**.
+  </Tab>
+</Tabs>
+
+## Export and Import Options
+
+Export your docs as Markdown, PDF, or HTML. Import from GitHub repos or ZIP files to migrate content.
+
+<Expandable title="Supported Formats" default-open="true">
+- Markdown (.mdx, .md)
+- PDF (via print)
+- HTML/ZIP bundles
+- GitHub repo sync
+</Expandable>
+
+```bash
+# Export command-line example
+npx hailong-export --format=mdx --output=./docs
+```
+
+## Integration with External Tools
+
+Connect hailong yang Documentation to GitHub for version control or Slack for notifications.
+
+<ExpandableGroup>
+  <Expandable title="GitHub Sync">
+    Link your repo in **Settings > Integrations > GitHub**. Push changes automatically.
+  </Expandable>
+  <Expandable title="Slack Notifications">
+    Add your webhook: `https://hooks.slack.com/services/YOUR/WEBHOOK`.
+    
+    ```json
+    {
+      "webhookUrl": "https://your-webhook-url.com/webhook"
+    }
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Review integration logs in **Settings > Activity** for troubleshooting.
+</Callout>
+
+## Advanced Configuration
+
+For custom domains or analytics, edit the `config.json` file.
+
+```javascript
+module.exports = {
+  customDomain: 'docs.hailongyang.com',
+  analytics: {
+    googleTag: 'G-XXXXXXXXXX'
+  }
+};
+```
+
+These settings make your documentation scalable and branded perfectly for your project.
